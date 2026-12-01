@@ -5,13 +5,16 @@ from datetime import datetime
 from openai import OpenAI
 
 # --- НАСТРОЙКИ API И ПАМЯТИ ---
-# ⚠️ ВСТАВЬ СВОЙ КЛЮЧ ОТ ZVENOAI СЮДА (между кавычками!)
-# В облаке ключ берется из секретов Streamlit
+# В облаке Streamlit ключ берется из secrets.toml
+# Для локального запуска раскомментируй строку ниже и вставь свой ключ:
+# DEEPSEEK_API_KEY = "sk-твой_ключ" 
+
+# Получаем ключ из безопасного хранилища Streamlit Cloud
 DEEPSEEK_API_KEY = st.secrets["DEEPSEEK_API_KEY"]
 
 client = OpenAI(
     api_key=DEEPSEEK_API_KEY,
-    base_url="https://api.zveno.ai/v1" # Адрес сервера ZvenoAI
+    base_url="https://api.zveno.ai/v1"
 )
 
 FILE_NAME = "notes.json"       # Файл для заметок
