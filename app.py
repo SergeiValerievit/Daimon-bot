@@ -4,6 +4,20 @@ import os
 from datetime import datetime
 from openai import OpenAI
 
+# --- ЗАЩИТА ПАРОЛЕМ ---
+if "password_correct" not in st.session_state:
+    st.session_state["password_correct"] = False
+
+if not st.session_state["password_correct"]:
+    st.title("🔒 Доступ закрыт")
+    password = st.text_input("Введите пароль:", type="password")
+    if password == "Daimon2026":  # <-- ТВОЙ ПАРОЛЬ ЗДЕСЬ
+        st.session_state["password_correct"] = True
+        st.rerun()
+    else:
+        st.stop() 
+# -----------------------
+
 # --- 1. ИСПРАВЛЕНИЕ ИНТЕРФЕЙСА (СТИЛЬ "КОДИК") ---
 # Делаем чистый белый фон, черный текст и аккуратные сообщения
 st.set_page_config(page_title="Daimon Bot", page_icon="👁️", layout="centered")
