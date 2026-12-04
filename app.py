@@ -5,18 +5,32 @@ from datetime import datetime
 from openai import OpenAI
 
 # --- ЗАЩИТА ПАРОЛЕМ ---
+# 1. Создаем "флажок" в памяти, если его еще нет
 if "password_correct" not in st.session_state:
-    st.session_state["password_correct"] = False
+    st.session_state.password_correct = False
 
-if not st.session_state["password_correct"]:
+# 2. Если флажок=False (не вошел), показываем форму входа
+if not st.session_state.password_correct:
     st.title("🔒 Доступ закрыт")
+    
+    # ВАЖНО: Сначала создаем переменную password, потом берем из неё значение
     password = st.text_input("Введите пароль:", type="password")
-    if password == "Daimon2026":  # <-- ТВОЙ ПАРОЛЬ ЗДЕСЬ
-        st.session_state["password_correct"] = True
-        st.rerun()
+    
+    # Проверяем пароль (замени "Daimon2026" на свой, если нужно)
+    if password == "maksimus": 
+        st.session_state.password_correct = True
+        st.rerun() # Перезагружаем страницу, чтобы скрыть форму
     else:
-        st.stop() 
-# -----------------------
+        # Если пароль неверный или пустой — останавливаем скрипт
+        # Но даем возможность ввести пароль снова, поэтому st.stop() тут не нужен, 
+        # просто ждем ввода. А вот если хочешь блокировать полностью:
+        pass 
+
+    # Блокируем весь остальной код, пока не войдет
+    st.stop() 
+
+# --- ЕСЛИ МЫ ДОШЛИ СЮДА, ЗНАЧИТ ПАРОЛЬ ВЕРНЫЙ ---
+# Дальше идет твой основной код (интерфейс, чат и т.д.)
 
 # --- 1. ИСПРАВЛЕНИЕ ИНТЕРФЕЙСА (СТИЛЬ "КОДИК") ---
 # Делаем чистый белый фон, черный текст и аккуратные сообщения
